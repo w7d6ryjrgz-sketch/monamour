@@ -1,0 +1,1165 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160d10">
+<meta name="description" content="MON AMOUR — личное послание Маргарите.">
+<title>MON AMOUR — Маргарите</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap');
+:root{--bg:#160d10;--wine:#4b1825;--gold:#c8a46b;--gold2:#e1c99b;--ivory:#f2e9dc;--muted:#b9a9a0;--line:rgba(200,164,107,.32);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',Arial,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ivory);font-family:var(--sans);overflow:hidden}
+button{font:inherit;color:inherit}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+.ambient{position:fixed;inset:-20%;pointer-events:none;background:radial-gradient(ellipse at 18% 25%,rgba(104,35,53,.28),transparent 40%),radial-gradient(ellipse at 80% 75%,rgba(157,111,63,.10),transparent 38%);z-index:0}
+.topbar{position:fixed;top:0;left:0;right:0;padding:calc(16px + env(safe-area-inset-top)) 26px 15px;display:flex;align-items:center;justify-content:space-between;z-index:30;background:linear-gradient(180deg,rgba(22,13,16,.96),rgba(22,13,16,.65),transparent)}
+.brand{font-family:var(--serif);font-size:21px;letter-spacing:.28em;color:var(--gold2)}
+.chapter{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.progress{position:fixed;top:58px;left:26px;right:26px;height:1px;background:rgba(242,233,220,.13);z-index:30}
+.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .6s}
+main{position:relative;z-index:1}
+.scene{position:absolute;inset:0;min-height:100svh;display:none;overflow-y:auto;overscroll-behavior:contain;padding:105px 24px 100px;opacity:0;transform:translateY(12px)}
+.scene.active{display:flex;opacity:1;transform:translateY(0);animation:sceneIn .55s ease both}
+@keyframes sceneIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.inner{width:min(100%,980px);margin:auto}
+.eyebrow{font-size:10px;letter-spacing:.30em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(54px,10vw,112px);line-height:.91;letter-spacing:-.04em;margin-bottom:20px}
+h2{font-size:clamp(42px,7vw,72px);line-height:.98;margin-bottom:22px}
+h1 i,h2 i{font-weight:300;color:var(--gold2)}
+.lead{font-family:var(--serif);font-size:clamp(25px,3vw,35px);line-height:1.28;color:#eadcc9}
+.copy{max-width:760px;font-size:clamp(16px,1.55vw,18px);line-height:1.82;color:#e0d3c8;font-weight:300}
+.copy p{margin:0 0 16px}
+.copy .em{font-family:var(--serif);font-size:clamp(26px,3vw,34px);line-height:1.25;color:var(--gold2)}
+.center{text-align:center}.center .copy{text-align:left;margin-left:auto;margin-right:auto}
+.rule{width:62px;height:1px;background:var(--gold);margin:28px 0}
+.cover{min-height:calc(100svh - 190px);display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column}
+.letter-wrap{width:min(88vw,560px);margin:16px auto 0;perspective:1000px;cursor:pointer;outline:none}
+.letter-card{position:relative;min-height:250px;padding:35px 28px 28px;background:linear-gradient(145deg,#f1e7d8,#d9c6ae);color:#4b2630;border:1px solid rgba(225,201,155,.75);box-shadow:0 28px 90px #0008;transform:rotate(0deg);transition:transform .7s,box-shadow .7s}
+.letter-card:before{content:"";position:absolute;inset:12px;border:1px solid rgba(91,48,54,.25);pointer-events:none}
+.letter-to{font-family:var(--serif);font-size:clamp(25px,4vw,36px);color:#6a3440;margin:0 0 28px}
+.letter-seal{width:55px;height:55px;border-radius:50%;display:grid;place-items:center;margin:0 auto;background:radial-gradient(circle at 35% 30%,#bd795d,#6d2636 68%);border:1px solid #d5ad7d;color:#e8c99a;font-family:var(--serif);font-size:25px;box-shadow:0 4px 15px #0003}
+.letter-hint{font-size:10px;letter-spacing:.20em;text-transform:uppercase;color:#b9a18b;margin:18px 0 0}
+.letter-message{display:none;font-family:var(--serif);font-size:clamp(27px,4vw,39px);line-height:1.25;color:#5a2635;margin:0 auto;max-width:440px}
+.letter-card.open{transform:rotate(0) scale(1.015);box-shadow:0 35px 100px #0009}
+.letter-card.open .letter-to,.letter-card.open .letter-seal,.letter-card.open .letter-hint{display:none}
+.letter-card.open .letter-message{display:block;animation:rise .8s both}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:13px;margin:32px 0}
+.photo{position:relative;overflow:hidden;background:#28191c;border:1px solid rgba(200,164,107,.22);min-height:180px}
+.photo img{display:block;width:100%;height:100%;object-fit:contain;transition:transform 1s,filter 1s;filter:saturate(.88)}
+.photo:hover img{transform:scale(1.025);filter:saturate(1)}
+.photo:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 40px #160d1044;pointer-events:none}
+.photo.tall{grid-column:span 4;height:390px}
+.photo.wide{grid-column:span 8;height:270px}
+.photo.half{grid-column:span 6;height:300px}
+.photo.third{grid-column:span 4;height:260px}
+.photo figcaption{position:absolute;z-index:2;bottom:13px;left:14px;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#fff;opacity:.9;text-shadow:0 1px 5px #000}
+.photo-slot{width:min(100%,700px);margin:28px auto;border:1px solid var(--line);padding:8px;background:rgba(200,164,107,.035);box-shadow:0 25px 80px #0005}
+.photo-slot img{display:block;width:100%;height:auto;max-height:68svh;object-fit:contain;background:#211519}
+.slot-placeholder{display:none;min-height:240px;padding:30px;text-align:center;align-items:center;justify-content:center;color:var(--gold2);font-family:var(--serif);font-size:26px;background:linear-gradient(145deg,#28171d,#160d10)}
+.photo-slot img.broken,.feature-photo img.broken,.gaze img.broken,.scratch-wrap img.broken{display:none}.photo-slot img.broken+.slot-placeholder{display:flex}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}
+.reveal-card{border:1px solid var(--line);background:linear-gradient(160deg,rgba(92,35,49,.38),rgba(22,13,16,.5));min-height:180px;padding:23px 20px;text-align:left;cursor:pointer;position:relative;transition:.35s}
+.reveal-card:before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.reveal-card .num{font-size:10px;letter-spacing:.2em;color:var(--gold);display:block;margin-bottom:22px}
+.reveal-card strong{display:block;font-family:var(--serif);font-size:27px;font-weight:400;line-height:1.08}
+.reveal-card .detail{display:block;max-height:0;overflow:hidden;opacity:0;transition:.45s;font-size:14px;line-height:1.65;color:#d4c3b5;margin-top:0}
+.reveal-card.open{background:rgba(112,40,58,.28);border-color:rgba(225,201,155,.7)}
+.reveal-card.open .detail{max-height:180px;opacity:1;margin-top:16px}
+.card-status{font-size:10px;letter-spacing:.12em;color:var(--gold);margin:14px 0 24px}
+.envelopes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 12px}
+.mini-envelope{min-height:190px;position:relative;border:1px solid rgba(225,201,155,.42);background:linear-gradient(145deg,#652b3b,#35131e);cursor:pointer;padding:22px 15px;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;transition:.35s;box-shadow:0 14px 38px #0004}
+.mini-envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(33deg,transparent 49.5%,rgba(225,201,155,.2) 50%,transparent 50.5%),linear-gradient(-33deg,transparent 49.5%,rgba(225,201,155,.2) 50%,transparent 50.5%);pointer-events:none}
+.mini-envelope:after{content:"";position:absolute;top:0;left:0;right:0;height:52%;background:linear-gradient(145deg,#79394a,#4c1a29);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .65s;z-index:2}
+.mini-seal{position:absolute;z-index:3;top:48%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#bd795d,#6d2636 68%);border:1px solid #d5ad7d;color:#e8c99a;font-family:var(--serif);font-size:19px;transition:.35s}
+.mini-title{position:relative;z-index:1;font-family:var(--serif);font-size:25px;line-height:1.12;text-align:center;color:#f0dfc9;opacity:0;transform:translateY(8px);transition:.55s}
+.mini-envelope.open:after{transform:rotateX(180deg)}
+.mini-envelope.open .mini-seal{opacity:0;transform:translate(-50%,-70%) scale(.6)}
+.mini-envelope.open .mini-title{opacity:1;transform:translateY(0);transition-delay:.18s}
+.mini-envelope.open{background:linear-gradient(145deg,#31141e,#1c1014);border-color:var(--gold)}
+.feature-photo{width:min(100%,620px);margin:28px auto 0;border:1px solid var(--line);padding:8px;background:rgba(200,164,107,.035);box-shadow:0 25px 80px #0005}
+.feature-photo img{width:100%;display:block;max-height:65svh;object-fit:contain;background:#211519}
+.voice{max-width:600px;margin:34px auto 0;padding:24px;border:1px solid var(--line);background:linear-gradient(130deg,rgba(89,33,48,.38),rgba(22,13,16,.8))}
+.voice-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.voice-icon{width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:18px}
+.voice-label{font-family:var(--serif);font-size:26px}.voice-sub{font-size:10px;letter-spacing:.13em;color:var(--muted);margin-top:3px}
+.voice-controls{display:flex;align-items:center;gap:13px}
+.play{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold2);cursor:pointer;font-size:15px}
+.track{height:4px;background:#ffffff25;flex:1;position:relative;cursor:pointer;touch-action:pan-y}
+.track-fill{height:100%;width:0;background:var(--gold);position:relative}
+.track-fill:after{content:"";position:absolute;right:-4px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--gold2)}
+.time{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:84px;text-align:right}
+.voice-note{font-size:12px;line-height:1.6;color:var(--muted);margin:16px 0 0}
+.gaze{width:min(100%,760px);margin:28px auto 0;position:relative;padding:8px;border:1px solid var(--line);background:rgba(200,164,107,.04)}
+.gaze img{display:block;width:100%;height:auto;max-height:70svh;object-fit:contain;background:#211519}
+.last{align-items:center;text-align:center}
+.scratch-wrap{position:relative;width:min(100%,620px);aspect-ratio:1/1;margin:24px auto 18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 90px #0008;touch-action:none;background:#211519}
+.scratch-wrap img{width:100%;height:100%;object-fit:contain;display:block}
+#scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.scratch-hint{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.final-screen{display:none;min-height:55svh;align-items:center;justify-content:center;flex-direction:column;padding:25px 0;text-align:center}
+.final-screen.visible{display:flex;animation:rise .9s both}
+.final-line{font-family:var(--serif);font-size:clamp(29px,4.2vw,43px);line-height:1.24;color:var(--gold2);max-width:800px;margin:25px auto}
+.mon-amour{font-family:var(--serif);font-size:clamp(44px,7vw,72px);letter-spacing:.25em;color:var(--gold2);margin:22px 0 10px}
+.signature{font-size:13px;letter-spacing:.12em;color:var(--muted);line-height:1.7;max-width:700px}
+.final-trigger,.start-over{border:1px solid var(--line);background:transparent;color:var(--gold2);padding:14px 22px;letter-spacing:.13em;text-transform:uppercase;font-size:10px;cursor:pointer;margin-top:18px;transition:.3s}
+.final-trigger:hover,.start-over:hover{background:rgba(200,164,107,.1);border-color:var(--gold)}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:30;padding:12px 24px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;background:linear-gradient(0deg,rgba(22,13,16,.97),rgba(22,13,16,.72),transparent)}
+.navbtn{background:transparent;border:0;color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:12px 0;cursor:pointer}
+.navbtn:disabled{opacity:0;pointer-events:none}
+.step{font-size:10px;letter-spacing:.16em;color:var(--muted)}
+.fade-in{animation:rise .9s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+[hidden]{display:none!important}
+
+
+/* СЛАЙД 07 — СНЕГ */
+.snow-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.snow-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.snow-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  min-height: calc(100svh - 205px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.snow-inner > .eyebrow,
+.snow-heading,
+.snow-copy,
+.snow-signature {
+  position: relative;
+  z-index: 2;
+}
+
+.snow-heading {
+  margin-bottom: 12px;
+}
+
+.snow-copy {
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.4vw, 27px);
+  color: #e7d8c8;
+  margin: 0 auto 8px;
+  line-height: 1.35;
+  max-width: 650px;
+}
+
+.snow-signature {
+  font-family: var(--serif);
+  font-size: clamp(23px, 3vw, 34px);
+  color: var(--gold2);
+  margin: 0 auto 24px;
+}
+
+/* ФОТОГРАФИИ ПО ПЕРИМЕТРУ */
+.snow-photos {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  margin: 0;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* КАРТОЧКИ POLAROID */
+.snow-polaroid {
+  position: absolute;
+  width: 16%;
+  margin: 0;
+  padding: 8px 8px 27px;
+  background: #f4eee5;
+  border: 1px solid #e6d9c9;
+  box-shadow: 0 12px 30px #0007;
+  opacity: 0;
+  transform: translateY(25px) scale(.86) rotate(var(--tilt));
+  transition:
+    opacity .9s ease,
+    transform .9s cubic-bezier(.2,.8,.2,1);
+  min-width: 0;
+}
+
+.snow-polaroid.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(var(--tilt));
+}
+
+.snow-polaroid img {
+  display: block;
+  width: 100%;
+  height: 125px;
+  object-fit: cover;
+  object-position: center;
+  background: #ddd;
+}
+
+.snow-polaroid figcaption {
+  position: absolute;
+  bottom: 5px;
+  left: 4px;
+  right: 4px;
+  text-align: center;
+  color: #68414a;
+  font: 12px var(--serif);
+}
+
+/* РАСПОЛОЖЕНИЕ 10 ФОТОГРАФИЙ */
+.snow-polaroid:nth-child(1) {
+  top: 1%;
+  left: 1%;
+  --tilt: -7deg;
+}
+
+.snow-polaroid:nth-child(2) {
+  top: 2%;
+  left: 21%;
+  --tilt: 5deg;
+}
+
+.snow-polaroid:nth-child(3) {
+  top: 2%;
+  right: 21%;
+  --tilt: -5deg;
+}
+
+.snow-polaroid:nth-child(4) {
+  top: 1%;
+  right: 1%;
+  --tilt: 7deg;
+}
+
+.snow-polaroid:nth-child(5) {
+  top: 38%;
+  left: 0;
+  --tilt: -5deg;
+}
+
+.snow-polaroid:nth-child(6) {
+  top: 38%;
+  right: 0;
+  --tilt: 6deg;
+}
+
+.snow-polaroid:nth-child(7) {
+  bottom: 1%;
+  left: 1%;
+  --tilt: 5deg;
+}
+
+.snow-polaroid:nth-child(8) {
+  bottom: 1%;
+  left: 21%;
+  --tilt: -6deg;
+}
+
+.snow-polaroid:nth-child(9) {
+  bottom: 1%;
+  right: 21%;
+  --tilt: 6deg;
+}
+
+.snow-polaroid:nth-child(10) {
+  bottom: 1%;
+  right: 1%;
+  --tilt: -5deg;
+}
+
+/* КНОПКА МУЗЫКИ */
+.snow-play {
+  position: relative;
+  z-index: 3;
+  border: 1px solid var(--line);
+  background: rgba(200,164,107,.08);
+  color: var(--gold2);
+  padding: 10px 18px;
+  font-size: 10px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.snow-audio-status {
+  position: relative;
+  z-index: 3;
+  font-size: 10px;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+
+/* СНЕГОПАД */
+.snowflake {
+  position: absolute;
+  top: -30px;
+  left: var(--x);
+  font-size: var(--size);
+  opacity: var(--opacity);
+  animation: snowFall var(--duration) linear var(--delay) infinite;
+  filter: drop-shadow(0 0 5px #fff5);
+  color: #fff8;
+  will-change: transform;
+}
+
+@keyframes snowFall {
+  to {
+    transform: translate3d(var(--drift),110vh,0) rotate(360deg);
+  }
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+@media (max-width: 680px) {
+  .snow-inner {
+    min-height: auto;
+    display: flex;
+    padding: 35px 0 20px;
+  }
+
+  .snow-photos {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    margin: 25px auto 15px;
+  }
+
+  .snow-polaroid {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    padding: 7px 7px 25px;
+  }
+
+  .snow-polaroid img {
+    height: 135px;
+  }
+}
+
+/* УМЕНЬШЕНИЕ АНИМАЦИИ */
+@media (prefers-reduced-motion: reduce) {
+  .snow-polaroid {
+    transition: none;
+  }
+}
+
+
+@media(max-width:680px){
+ .topbar{padding-left:18px;padding-right:18px}.progress{left:18px;right:18px}
+ .scene{padding:94px 18px 92px}
+ .copy{font-size:16px;line-height:1.78}
+ .cards{grid-template-columns:1fr;gap:9px;margin:22px 0}
+ .reveal-card{min-height:0;padding:18px}
+ .reveal-card .num{margin-bottom:12px}
+ .reveal-card strong{font-size:26px}
+ .reveal-card .detail{font-size:14px}
+ .envelopes{grid-template-columns:1fr;gap:10px}
+ .mini-envelope{min-height:120px}
+ .mini-title{font-size:25px}
+ .photo.tall,.photo.wide,.photo.half,.photo.third{grid-column:span 6;height:auto;min-height:210px}
+ .photo img{height:100%;min-height:210px;object-fit:cover}
+ .photo.wide{grid-column:span 12}
+ .gallery{gap:9px}
+ .letter-card{min-height:230px;padding:28px 20px}
+ .voice{padding:18px}
+ .time{min-width:75px;font-size:9px}
+ .scratch-wrap{width:min(100%,520px)}
+ .mon-amour{letter-spacing:.15em}
+ .snow-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+ .snow-polaroid img{height:135px}
+ .snow-polaroid:nth-child(5n){margin-left:10px}
+ .snow-heading{font-size:clamp(36px,10vw,52px)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+ .snowflake{animation:none}
+ .snow-polaroid{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<header class="topbar"><div class="brand">MON AMOUR</div><div class="chapter" id="chapter">Личное послание</div></header>
+<div class="progress"><span id="progressFill"></span></div>
+<main>
+
+<section class="scene active" data-scene="0">
+ <div class="inner cover">
+  <p class="eyebrow">Личное письмо</p>
+  <div class="letter-wrap" id="letterTap" role="button" tabindex="0" aria-label="Открыть письмо для Маргариты">
+   <div class="letter-card" id="letterCard">
+    <p class="letter-to">Для Маргариты</p><div class="letter-seal">М</div>
+    <p class="letter-hint">Нажми, чтобы открыть письмо</p>
+    <p class="letter-message">Есть кое-что,<br>очень важное,<br>что я хочу тебе сказать.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="scene" data-scene="1">
+ <div class="inner">
+  <p class="eyebrow">01 / Наша история</p>
+  <h2>Сколько всего<br><i>между нами.</i></h2>
+  <div class="copy">
+   <p>В нашей истории было столько особенных моментов: красивые ухаживания, спонтанные встречи, поездки, новые места, обычные вечера и воспоминания, к которым хочется возвращаться.</p>
+   <p>Мы познакомились в фитнесе, когда были совсем юными и отношения казались такими лёгкими. С тех пор мы изменились. У каждого появились свои взгляды, ожидания и представления о том, какими должны быть зрелые, осознанные отношения — те, в которых два человека не просто любят друг друга, а вместе создают крепкий союз и фундамент для семьи.</p>
+   <p>Иногда мы продолжаем ждать друг от друга того, что осталось в прошлом.</p>
+  </div>
+  
+<div class="gallery-five">
+  <div class="gallery-top">
+    <figure class="photo">
+      <img src="assets/Фитнес.jpg" alt="Знакомство в фитнесе">
+      <figcaption>С чего началась наша история</figcaption>
+    </figure>
+    <div class="gallery-center-text">
+      <p>От первых встреч и улыбок до особенной истории, которая навсегда оставила след в моём сердце.</p>
+    </div>
+    <figure class="photo">
+      <img src="assets/Питер.jpg" alt="Совместная поездка в Санкт-Петербург">
+      <figcaption>Санкт-Петербург и наши прогулки</figcaption>
+    </figure>
+  </div>
+  <div class="gallery-bottom">
+    <figure class="photo">
+      <img src="assets/Лифт.jpg" alt="Наш момент в масках">
+      <figcaption>Моменты, которые остаются с нами</figcaption>
+    </figure>
+    <figure class="photo">
+      <img src="assets/Ресторан.jpeg" alt="Поцелуй">
+      <figcaption>Близость и нежность</figcaption>
+    </figure>
+    <figure class="photo">
+      <img src="assets/1.jpg" alt="Вместе: чёрное и белое">
+      <figcaption>Ты и я</figcaption>
+    </figure>
+  </div>
+</div>
+
+<style>
+.gallery-five{display:flex;flex-direction:column;gap:22px;width:100%}
+.gallery-top{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:18px}
+.gallery-center-text{text-align:center;padding:10px;line-height:1.6}
+.gallery-bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:16px}
+.gallery-five .photo{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center}
+.gallery-five .photo img{display:block;width:100%;height:auto;max-height:38svh;object-fit:contain;border-radius:12px}
+.gallery-five figcaption{text-align:center;margin-top:8px;font-size:.85rem;line-height:1.4}
+@media(max-width:600px){.gallery-top{gap:8px}.gallery-center-text{padding:2px;font-size:.75rem}.gallery-bottom{gap:8px}.gallery-five figcaption{font-size:.7rem}}
+</style>
+ </div>
+</section>
+
+<section class="scene" data-scene="2">
+ <div class="inner">
+  <p class="eyebrow">02 / Новый взгляд</p>
+  <h2>Не назад.<br><i>Вперёд — вместе.</i></h2>
+  <div class="feature-photos-row">
+   <div class="feature-photo"><img src="assets/Дача.jpeg" alt="Совместный момент"></div>
+   <div class="feature-photo"><img src="assets/Катер.jpeg" alt="Совместный момент"></div>
+  </div>
+<style>
+.feature-photos-row{display:flex;justify-content:center;align-items:center;gap:20px;width:100%}
+.feature-photo{flex:1;min-width:0;display:flex;justify-content:center;align-items:center}
+.feature-photo img{display:block;width:100%;height:auto;max-height:58svh;object-fit:contain;border-radius:12px}
+</style>
+  <div class="copy" style="margin:28px auto 0">
+   <p>Я не хочу возвращаться к тому, какими мы были раньше.</p>
+   <p>За это время мы оба изменились.</p>
+   <p>Были моменты, когда я закрывался в себе, когда вместо разговора выбирал молчание, а вместо того, чтобы объяснить, что происходит внутри меня, пытался справиться со всем самостоятельно.</p>
+   <p>Сейчас я понимаю, что это не всегда правильный путь.</p>
+   <p>Я хочу, чтобы рядом со мной была женщина, с которой мы не закрываемся друг от друга, а учимся слышать, понимать и поддерживать.</p>
+   <p>Я не предлагаю вернуть прежние отношения.</p>
+   <p>Я предлагаю познакомиться заново — уже другими, более зрелыми людьми, с новыми взглядами, ценностями и пониманием того, какими мы хотим видеть наши отношения.</p>
+   <p>И посмотреть, что мы можем построить сегодня.</p>
+  </div>
+  <div class="rule"></div><p class="eyebrow">То, на чём можно строить</p>
+  <div class="cards" id="cards3">
+   <button class="reveal-card" type="button"><span class="num">01</span><strong>Слышать друг друга</strong><span class="detail">Не додумывать и не уходить в молчание. Говорить честно, слушать внимательно и стараться понять, что чувствует другой.</span></button>
+   <button class="reveal-card" type="button"><span class="num">02</span><strong>Быть командой</strong><span class="detail">Не оставлять друг друга один на один с трудностями. Поддерживать, участвовать и вместе искать решения.</span></button>
+   <button class="reveal-card" type="button"><span class="num">03</span><strong>Смотреть в одном направлении</strong><span class="detail">Обсуждать желания, ценности и цели. Не просто быть рядом, а осознанно создавать общую жизнь.</span></button>
+  </div>
+  <p class="card-status" id="status3">Открой все три карточки</p>
+ </div>
+</section>
+
+<section class="scene" data-scene="3">
+ <div class="inner">
+  <p class="eyebrow">03 / Общее будущее</p>
+  <h2>Жизнь, которую мы создаём.</h2>
+  <div class="copy">
+   <p>Семья, дети, путешествия, стабильность — для меня это по-прежнему важно.</p>
+   <p>Я не отказываюсь от этих целей. И понимаю, что ничего из этого не появляется просто по обещанию.</p>
+   <p>К этому можно идти постепенно, вместе. Поддерживать друг друга, преодолевать трудности и кризисы, ошибаться, искать решения и снова становиться на ноги.</p>
+   <p>Отношения — это каждодневная работа двоих. Особенно тогда, когда становится непросто.</p>
+   <p>Я хочу, чтобы у нас было общее направление, чтобы мы вместе принимали решения, разделяли ответственность и создавали будущее, в котором важны желания и цели каждого из нас.</p>
+  </div>
+  <div class="gallery gallery-three">
+   <figure class="photo"><img src="assets/Пляж.jpeg" alt="Путешествие у моря"></figure>
+   <figure class="photo"><img src="assets/Чмок.JPG" alt="Забота"></figure>
+   <figure class="photo"><img src="assets/Маски.jpg" alt="Наши совместные моменты"></figure>
+  </div>
+<style>
+.gallery-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:18px;width:100%}
+.gallery-three .photo{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center}
+.gallery-three .photo img{display:block;width:100%;height:auto;object-fit:contain;border-radius:12px}
+.gallery-three figcaption{text-align:center;margin-top:8px;font-size:.85rem;line-height:1.4}
+@media(max-width:600px){.gallery-three{gap:8px}.gallery-three figcaption{font-size:.7rem}}
+</style>
+  <div class="envelopes" id="envelopes4">
+   <button class="mini-envelope" type="button" aria-expanded="false"><span class="mini-seal">М</span><span class="mini-title">Семья и дети</span></button>
+   <button class="mini-envelope" type="button" aria-expanded="false"><span class="mini-seal">М</span><span class="mini-title">Путешествия<br>и впечатления</span></button>
+   <button class="mini-envelope" type="button" aria-expanded="false"><span class="mini-seal">М</span><span class="mini-title">Стабильность<br>и поддержка</span></button>
+  </div>
+  <p class="card-status" id="status4">Открой все три письма</p>
+ </div>
+</section>
+
+<section class="scene" data-scene="4">
+ <div class="inner">
+  <p class="eyebrow">04 / Осознанный выбор</p>
+  <h2>Это было<br><i>серьёзно.</i></h2>
+  <div class="proposal-layout">
+   <div class="copy">
+    <p>Когда-то я сделал тебе предложение.</p>
+    <p>Для меня это никогда не было просто красивым жестом. Я осознанно выбирал тебя и понимал, какой смысл вкладываю в это решение.</p>
+    <p>Тогда я не смог пройти весь путь так, как хотел. Но серьёзность того выбора для меня никогда не была пустыми словами.</p>
+    <p>И сегодня я по-прежнему понимаю, насколько важно осознанно выбирать человека, с которым хочешь разделить жизнь.</p>
+   </div>
+   <div class="feature-photo">
+    <img src="assets/Кольцо.jpg" alt="Фотография кольца" onerror="this.classList.add('broken')">
+    <div class="slot-placeholder">Здесь будет ваша фотография кольца.<br><small style="font:12px Manrope,sans-serif;color:#b9a9a0">Замените файл ADD-photo-ring.jpg</small></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.proposal-layout{display:flex;align-items:center;gap:35px;margin-top:30px}
+.proposal-layout .copy{flex:1;text-align:left}
+.proposal-layout .feature-photo{flex:0 1 45%;width:45%;margin:0}
+.proposal-layout .feature-photo img{width:100%;height:auto;display:block}
+.proposal-layout .slot-placeholder{display:none}
+@media(max-width:600px){.proposal-layout{flex-direction:column}.proposal-layout .feature-photo{width:100%}}
+</style>
+
+<section class="scene" data-scene="5">
+ <div class="inner">
+  <p class="eyebrow">05 / Моё предложение</p>
+  <h2>Я хочу<br><i>попробовать снова.</i></h2>
+  <div class="proposal-photos">
+   <div class="feature-photo"><img src="assets/Улица.jpeg" alt="Первая фотография" onerror="this.classList.add('broken')"></div>
+   <div class="feature-photo"><img src="assets/10.jpeg" alt="Вторая фотография" onerror="this.classList.add('broken')"></div>
+  </div>
+<style>
+.proposal-photos{display:flex;justify-content:center;align-items:flex-start;gap:20px;margin:30px auto}
+.proposal-photos .feature-photo{display:inline-flex;flex:0 1 auto;width:auto;max-width:48%;height:auto;margin:0;padding:6px;box-sizing:border-box;overflow:hidden}
+.proposal-photos .feature-photo img{display:block;width:100%;height:auto;max-width:100%;margin:0;padding:0;border-radius:6px}
+@media(max-width:600px){.proposal-photos{gap:10px}}
+</style>
+  <div class="copy" style="margin:28px auto 0">
+   <p class="em">Я люблю тебя.</p>
+   <p>И если мы оба решим попробовать ещё раз, я не хочу просто возвращаться к тому, что было. Мне хочется узнать тебя сегодняшнюю — понять, какой ты стала, что чувствуешь, о чём мечтаешь и чего ждёшь от жизни.</p>
+   <p>Я хочу научиться ЛЮБИТЬ ТЕБЯ ЗАНОВО. Не только через воспоминания о нашей истории, а через новые моменты, разговоры, открытия и всё то, что нам ещё предстоит пережить.</p>
+   <p>Я понимаю, что одних чувств недостаточно. Отношения строятся не красивыми обещаниями, а ежедневным вниманием, уважением, честностью, доверием и поступками.</p>
+   <p>Я не обещаю, что у нас никогда не будет сложностей. Но я готов не закрываться от тебя, не уходить в молчание, учиться слышать тебя и вместе находить решения.</p>
+   <p>Мне важно, чтобы мы оба хотели этого. Чтобы каждый из нас чувствовал себя любимым, нужным и услышанным.</p>
+   <p>Я готов начать этот путь с тобой. Если ты тоже этого захочешь.</p>
+   <p>И тебе не нужно отвечать прямо сейчас.</p>
+  </div>
+  <div class="voice">
+   <div class="voice-head"><div class="voice-icon">♫</div><div><div class="voice-label">Несколько слов для тебя</div><div class="voice-sub">ГОЛОСОВОЕ СООБЩЕНИЕ</div></div></div>
+   <div class="voice-controls"><button class="play" id="playVoice" type="button" aria-label="Воспроизвести">▶</button><div class="track" id="audioTrack"><div class="track-fill" id="audioFill"></div></div><div class="time" id="audioTime">00:00 / 00:00</div></div>
+   <p class="voice-note">Включи, когда захочешь. Я не тороплю тебя — просто хочу, чтобы ты услышала.</p>
+   <audio id="voiceAudio" preload="metadata"><source src="assets/voice-message.m4a" type="audio/mp4"></audio>
+  </div>
+ </div>
+</section>
+
+<section class="scene" data-scene="6">
+ <div class="inner center">
+  <p class="eyebrow">06 / Взгляд</p>
+  <h2>Я всё так же<br><i>смотрю на тебя.</i></h2>
+  <div class="gaze">
+   <img src="assets/Взгляд.jpeg" alt="Фотография с совместной фотосессии" onerror="this.classList.add('broken')">
+   <div class="slot-placeholder">Здесь будет фотография с вашей совместной фотосессии.<br><small style="font:12px Manrope,sans-serif;color:#b9a9a0">Замените файл ADD-photo-photoshoot.jpg</small></div>
+  </div>
+<style>
+.gaze{display:table;width:fit-content;max-width:100%;margin:20px auto;padding:6px;box-sizing:border-box;border:1px solid #d8c8bd;border-radius:12px}
+.gaze img{display:block;width:auto;height:auto;max-width:100%;margin:0;border-radius:6px}
+</style>
+  <div class="copy" style="text-align:left;margin:28px auto 0">
+   <p>Я всё так же смотрю на тебя влюблёнными глазами.</p>
+   <p>И очень хочу, чтобы спустя годы мой взгляд на тебя оставался таким же.</p>
+   <p>Хочу смотреть на тебя с той же нежностью и любовью всю жизнь.</p>
+  </div>
+ </div>
+</section>
+
+<!-- НОВЫЙ СЛАЙД 07 / СНЕГ -->
+<section class="scene snow-scene" data-scene="7">
+ <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+ <div class="inner center snow-inner">
+  <p class="eyebrow">07 / СНЕГ</p>
+  <h2 class="snow-heading">Есть моменты,<br><i>которые хочется</i><br>переживать снова.</h2>
+  <p class="snow-copy">И каждый из них — часть нашей истории.</p>
+  <p class="snow-signature">Наши моменты. Наша история.</p>
+
+  
+<div class="snow-photos" id="snowPhotos">
+  <figure class="snow-polaroid"><img src="assets/вместе.jpg" alt="Наш совместный момент 1"></figure>
+  <figure class="snow-polaroid"><img src="assets/15.jpeg" alt="Наш совместный момент 2"></figure>
+  <figure class="snow-polaroid"><img src="assets/16.JPG" alt="Наш совместный момент 3"></figure>
+  <figure class="snow-polaroid"><img src="assets/18.jpg" alt="Наш совместный момент 4"></figure>
+  <figure class="snow-polaroid"><img src="assets/цветы.JPG" alt="Наш совместный момент 5"></figure>
+  <figure class="snow-polaroid"><img src="assets/костюм.jpg" alt="Наш совместный момент 6"></figure>
+  <figure class="snow-polaroid"><img src="assets/20.JPG" alt="Наш совместный момент 7"></figure>
+  <figure class="snow-polaroid"><img src="assets/21.JPG" alt="Наш совместный момент 8"></figure>
+  <figure class="snow-polaroid"><img src="assets/24.jpeg" alt="Наш совместный момент 9"></figure>
+  <figure class="snow-polaroid"><img src="assets/25.JPG" alt="Наш совместный момент 10"></figure>
+</div>
+
+
+  <div class="snow-audio">
+   <audio id="snowAudio" preload="auto">
+    <source src="assets/Хлопья.mp3" type="audio/mpeg">
+   </audio>
+   <button id="snowPlay" class="snow-play" type="button">♫ Включить музыку</button>
+   <p id="snowAudioStatus" class="snow-audio-status">Музыка сопровождает нашу историю</p>
+  </div>
+ </div>
+</section>
+
+<!-- ФИНАЛЬНЫЙ СЛАЙД 08 / НАШ МОМЕНТ -->
+<section class="scene last" data-scene="8">
+ <div class="inner center">
+  <div id="armeniaReveal">
+   <p class="eyebrow">08 / Наш момент</p>
+   <h2>Открой<br><i>наш момент.</i></h2>
+   <div class="scratch-wrap" id="scratchWrap">
+    <img src="assets/Армения.jpeg" alt="Фотография из Армении — мужчина держит Маргариту на руках" onerror="this.classList.add('broken');this.nextElementSibling.style.display='flex'">
+    <div class="slot-placeholder" style="position:absolute;inset:0">
+     Здесь будет фотография из Армении, где ты держишь Маргариту на руках.
+     <br><small style="font:12px Manrope,sans-serif;color:#b9a9a0">Замените файл ADD-photo-armenia.jpg</small>
+    </div>
+    <canvas id="scratch"></canvas>
+   </div>
+   <p class="scratch-hint" id="scratchHint">Проведи пальцем, чтобы открыть фотографию</p>
+  </div>
+
+  <div id="armeniaWords" hidden class="fade-in">
+   <p class="final-line">Хочу всю жизнь держать тебя на руках.</p>
+   <p class="lead">Беречь, поддерживать и выбирать тебя каждый день.</p>
+   <button class="final-trigger" id="showFinal" type="button" onclick="document.getElementById('finalScreen').classList.add('photos-show')">И ещё кое-что…</button>
+  </div>
+
+  <div class="final-screen" id="finalScreen">
+   
+<div class="memory-photos">
+  <img class="memory-photo photo-one" src="assets/2.jpeg" alt="Наше совместное фото" style="--tilt:-9deg">
+
+  <img class="memory-photo photo-two" src="assets/4.jpeg" alt="Наше совместное фото" style="--tilt:8deg">
+
+  <img class="memory-photo photo-three" src="assets/22.jpeg" alt="Наше совместное фото" style="--tilt:7deg">
+
+  <img class="memory-photo photo-four" src="assets/13.jpeg" alt="Наше совместное фото" style="--tilt:-7deg">
+
+  <img class="memory-photo photo-five" src="assets/СОН.jpg" alt="Наше совместное фото" style="--tilt:6deg">
+
+  <img class="memory-photo photo-six" src="assets/1264.jpg" alt="Наше совместное фото" style="--tilt:-6deg">
+</div>
+
+   <div class="final-message">
+    <p class="eyebrow">Для тебя. От всего сердца.</p>
+    <p class="final-line">Если бы судьба дала мне возможность встретить свою любовь впервые ещё раз — я бы снова выбрал тебя.</p>
+    <div class="mon-amour">MON AMOUR</div>
+    <p class="signature">И снова. И каждый раз.</p>
+    <p class="signature" style="margin-top:24px">Это не попытка вернуть прошлое.</p> Это желание создать наше новое будущее.</p>
+    <button class="start-over" id="restart" type="button">Начать сначала</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+
+.final-screen {
+  position: relative;
+  overflow: hidden;
+  min-height: 650px;
+  padding: 30px 0;
+  box-sizing: border-box;
+}
+
+.memory-photos {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.memory-photo {
+  position: absolute;
+  display: block;
+  width: 180px;
+  height: auto;
+  max-width: 25%;
+  padding: 6px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #e4d8cf;
+  border-radius: 5px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.16);
+  opacity: 0;
+}
+
+/* ЧЕТЫРЕ ПЕРВЫЕ ФОТОГРАФИИ */
+.photo-one {
+  top: 4%;
+  left: 3%;
+  animation-delay: .2s;
+}
+
+.photo-two {
+  top: 5%;
+  right: 3%;
+  animation-delay: .7s;
+}
+
+.photo-three {
+  bottom: 5%;
+  left: 4%;
+  animation-delay: 1.2s;
+}
+
+.photo-four {
+  bottom: 5%;
+  right: 4%;
+  animation-delay: 1.7s;
+}
+
+/* ДВЕ НОВЫЕ ФОТОГРАФИИ ПО БОКАМ */
+.photo-five {
+  top: 36%;
+  left: 3%;
+  animation-delay: 2.2s;
+}
+
+.photo-six {
+  top: 36%;
+  right: 3%;
+  animation-delay: 2.7s;
+}
+
+/* ЦЕНТРАЛЬНЫЙ ТЕКСТ */
+.final-message {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 100px 20px;
+}
+
+/* АНИМАЦИЯ ПОЯВЛЕНИЯ */
+.final-screen.photos-show .memory-photo {
+  animation: memoryAppear 1.4s ease-out forwards;
+}
+
+@keyframes memoryAppear {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.7) rotate(0deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(var(--tilt));
+  }
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+@media (max-width: 680px) {
+  .memory-photo {
+    width: 150px;
+    max-width: 25%;
+  }
+
+  .photo-five {
+    top: 36%;
+    left: 1%;
+  }
+
+  .photo-six {
+    top: 36%;
+    right: 1%;
+  }
+}
+</style>
+
+</main>
+<footer class="bottom">
+ <button class="navbtn" id="prev" type="button" disabled>← Назад</button>
+ <div class="step" id="step">01 — 09</div>
+ <button class="navbtn" id="next" type="button" disabled>Далее →</button>
+</footer>
+
+<script>
+(()=>{
+ const scenes=[...document.querySelectorAll('.scene')];
+ const labels=['Письмо','Наша история','Новый взгляд','Общее будущее','Осознанный выбор','Моё предложение','Взгляд','Снег','Наш момент'];
+ const progress=document.getElementById('progressFill'),step=document.getElementById('step'),chapter=document.getElementById('chapter');
+ const prev=document.getElementById('prev'),next=document.getElementById('next');
+ const STORE='monamour-final-v3';
+
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){}
+ let current=Math.max(0,Math.min(8,Number(saved.current||0)));
+ const opened3=new Set(saved.opened3||[]),opened4=new Set(saved.opened4||[]);
+ let letterOpened=!!saved.letterOpened,scratchReady=false,scratching=false,scratchDone=false;
+
+ function save(){
+  localStorage.setItem(STORE,JSON.stringify({current,letterOpened,opened3:[...opened3],opened4:[...opened4],scratchDone}));
+ }
+
+ function canAdvance(){
+  if(current===0)return letterOpened;
+  if(current===2)return opened3.size===3;
+  if(current===3)return opened4.size===3;
+  if(current===8)return false;
+  return true;
+ }
+
+ function updateNav(){
+  prev.disabled=current===0;
+  next.disabled=!canAdvance();
+  step.textContent=String(current+1).padStart(2,'0')+' — 09';
+  progress.style.width=((current+1)/9*100)+'%';
+  chapter.textContent=labels[current];
+ }
+
+ // СНЕГ И МУЗЫКА
+ const snowAudio=document.getElementById('snowAudio');
+ const snowPlay=document.getElementById('snowPlay');
+ const snowStatus=document.getElementById('snowAudioStatus');
+ const snowPhotos=[...document.querySelectorAll('.snow-polaroid')];
+ const snowLayer=document.getElementById('snowLayer');
+ let snowStarted=false;
+
+ function resetSnowPhotos(){
+  snowPhotos.forEach(photo=>photo.classList.remove('visible'));
+ }
+
+ function revealSnowPhotos(){
+  const elapsed=snowAudio.currentTime||0;
+  const count=Math.min(10,Math.floor(elapsed/2.8)+1);
+  snowPhotos.forEach((photo,index)=>{
+   photo.classList.toggle('visible',index<count);
+  });
+ }
+
+ function createSnowflakes(){
+  if(!snowLayer||snowLayer.children.length)return;
+  for(let i=0;i<48;i++){
+   const flake=document.createElement('span');
+   flake.className='snowflake';
+   flake.textContent=['❄','❅','❆'][i%3];
+   flake.style.setProperty('--x',Math.random()*100+'%');
+   flake.style.setProperty('--size',(8+Math.random()*14)+'px');
+   flake.style.setProperty('--opacity',.25+Math.random()*.55);
+   flake.style.setProperty('--duration',(8+Math.random()*12)+'s');
+   flake.style.setProperty('--delay',(-Math.random()*18)+'s');
+   flake.style.setProperty('--drift',(Math.random()*100-50)+'px');
+   snowLayer.appendChild(flake);
+  }
+ }
+
+ function startSnow(){
+  createSnowflakes();
+  resetSnowPhotos();
+  snowAudio.pause();
+  try{snowAudio.currentTime=0}catch(e){}
+  snowStarted=true;
+  snowPhotos[0]?.classList.add('visible');
+  snowPlay.hidden=false;
+  snowStatus.textContent='Музыка сопровождает нашу историю';
+
+  // Запуск вызывается при переходе по кнопке, поэтому браузер
+  // обычно разрешает автоматическое воспроизведение.
+  const promise=snowAudio.play();
+  if(promise&&typeof promise.then==='function'){
+   promise.then(()=>{
+    snowPlay.hidden=true;
+    snowStatus.textContent='Наши моменты — один за другим';
+   }).catch(()=>{
+    snowPlay.hidden=false;
+    snowStatus.textContent='Нажми, чтобы включить песню и увидеть наши моменты.';
+   });
+  }
+ }
+
+ function stopSnow(){
+  snowAudio.pause();
+  try{snowAudio.currentTime=0}catch(e){}
+  resetSnowPhotos();
+  snowPlay.hidden=false;
+  snowStatus.textContent='Музыка сопровождает нашу историю';
+  snowStarted=false;
+ }
+
+ snowPlay.addEventListener('click',()=>{
+  if(snowAudio.ended||snowAudio.currentTime>=28){
+   try{snowAudio.currentTime=0}catch(e){}
+   resetSnowPhotos();
+   snowPhotos[0]?.classList.add('visible');
+  }
+  snowAudio.play().then(()=>{
+   snowPlay.hidden=true;
+   snowStatus.textContent='Наши моменты — один за другим';
+  }).catch(()=>{
+   snowPlay.hidden=false;
+   snowStatus.textContent='Не удалось запустить аудио. Проверь файл песни.mp3 в папке assets.';
+  });
+ });
+
+ snowAudio.addEventListener('timeupdate',()=>{
+  revealSnowPhotos();
+  if(snowAudio.currentTime>=28){
+   snowAudio.pause();
+   snowPhotos.forEach(photo=>photo.classList.add('visible'));
+   snowStatus.textContent='Наши моменты. Наша история.';
+   snowPlay.hidden=true;
+  }
+ });
+
+ snowAudio.addEventListener('ended',()=>{
+  snowPhotos.forEach(photo=>photo.classList.add('visible'));
+  snowStatus.textContent='Наши моменты. Наша история.';
+  snowPlay.hidden=true;
+ });
+
+ function setScene(n){
+  const previous=current;
+  if(previous===7&&n!==7)stopSnow();
+
+  current=n;
+  scenes.forEach((scene,index)=>scene.classList.toggle('active',index===n));
+  scenes[n].scrollTop=0;
+  updateNav();
+  save();
+
+  if(n===7)startSnow();
+  if(n===8)initScratch();
+ }
+
+ prev.addEventListener('click',()=>{
+  if(current>0)setScene(current-1);
+ });
+
+ next.addEventListener('click',()=>{
+  if(current<8&&canAdvance())setScene(current+1);
+ });
+
+ function openLetter(){
+  if(letterOpened){setScene(1);return;}
+  letterOpened=true;
+  document.getElementById('letterCard').classList.add('open');
+  save();
+  setTimeout(()=>setScene(1),2600);
+ }
+
+ const letterTap=document.getElementById('letterTap');
+ letterTap.addEventListener('click',openLetter);
+ letterTap.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}
+ });
+ if(letterOpened)document.getElementById('letterCard').classList.add('open');
+
+ function wireCards(id,set,statusId){
+  const cards=[...document.querySelectorAll('#'+id+' .reveal-card')];
+  cards.forEach((card,i)=>{
+   if(set.has(i))card.classList.add('open');
+   card.addEventListener('click',()=>{
+    card.classList.add('open');
+    set.add(i);
+    document.getElementById(statusId).textContent=set.size===3?'Все три карточки открыты. Можно продолжить.':'Открыто '+set.size+' из 3';
+    save();
+    updateNav();
+   });
+  });
+  document.getElementById(statusId).textContent=set.size===3?'Все три карточки открыты. Можно продолжить.':'Открой все три карточки';
+ }
+
+ wireCards('cards3',opened3,'status3');
+
+ const envelopes=[...document.querySelectorAll('#envelopes4 .mini-envelope')];
+ envelopes.forEach((el,i)=>{
+  if(opened4.has(i)){el.classList.add('open');el.setAttribute('aria-expanded','true')}
+  el.addEventListener('click',()=>{
+   el.classList.add('open');
+   el.setAttribute('aria-expanded','true');
+   opened4.add(i);
+   document.getElementById('status4').textContent=opened4.size===3?'Все три письма открыты. Можно продолжить.':'Открыто '+opened4.size+' из 3';
+   save();
+   updateNav();
+  });
+ });
+ document.getElementById('status4').textContent=opened4.size===3?'Все три письма открыты. Можно продолжить.':'Открой все три письма';
+
+ // ГОЛОСОВОЕ СООБЩЕНИЕ НА СЛАЙДЕ 05
+ const audio=document.getElementById('voiceAudio'),play=document.getElementById('playVoice');
+ const fill=document.getElementById('audioFill'),time=document.getElementById('audioTime'),track=document.getElementById('audioTrack');
+ const fmt=t=>!isFinite(t)?'00:00':String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
+
+ play.addEventListener('click',async()=>{
+  if(audio.paused){
+   try{await audio.play();play.textContent='Ⅱ'}catch(e){play.textContent='▶'}
+  }else{
+   audio.pause();
+   play.textContent='▶';
+  }
+ });
+
+ audio.addEventListener('loadedmetadata',()=>time.textContent='00:00 / '+fmt(audio.duration));
+ audio.addEventListener('timeupdate',()=>{
+  const p=audio.duration?audio.currentTime/audio.duration:0;
+  fill.style.width=(p*100)+'%';
+  time.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);
+ });
+ audio.addEventListener('ended',()=>play.textContent='▶');
+ track.addEventListener('click',e=>{
+  if(audio.duration){
+   const r=track.getBoundingClientRect();
+   audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audio.duration;
+  }
+ });
+
+ // ФОТОГРАФИЯ, КОТОРУЮ НУЖНО СТЕРЕТЬ
+ function initScratch(){
+  if(scratchReady||scratchDone){
+   if(scratchDone)showArmWords();
+   return;
+  }
+
+  const canvas=document.getElementById('scratch');
+  const wrap=document.getElementById('scratchWrap');
+  const ctx=canvas.getContext('2d');
+  const w=wrap.clientWidth,h=wrap.clientHeight,dpr=Math.min(window.devicePixelRatio||1,2);
+
+  canvas.width=Math.round(w*dpr);
+  canvas.height=Math.round(h*dpr);
+  canvas.style.width=w+'px';
+  canvas.style.height=h+'px';
+  ctx.scale(dpr,dpr);
+
+  const grad=ctx.createLinearGradient(0,0,w,h);
+  grad.addColorStop(0,'#1b1115');
+  grad.addColorStop(.5,'#4a1b29');
+  grad.addColorStop(1,'#241218');
+  ctx.fillStyle=grad;
+  ctx.fillRect(0,0,w,h);
+
+  ctx.strokeStyle='rgba(225,201,155,.55)';
+  ctx.lineWidth=1;
+  ctx.strokeRect(16,16,w-32,h-32);
+  ctx.fillStyle='rgba(225,201,155,.92)';
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  ctx.font='600 11px Manrope,Arial';
+  ctx.fillText('ОТКРОЙ НАШ МОМЕНТ',w/2,h/2);
+  ctx.font='10px Manrope,Arial';
+  ctx.fillStyle='rgba(225,201,155,.62)';
+  ctx.fillText('ПРОВЕДИ ПАЛЬЦЕМ',w/2,h/2+25);
+  ctx.globalCompositeOperation='destination-out';
+  scratchReady=true;
+
+  let points=0,done=false;
+
+  function pos(e){
+   const r=canvas.getBoundingClientRect();
+   return{x:e.clientX-r.left,y:e.clientY-r.top};
+  }
+
+  function finish(){
+   if(done)return;
+   done=true;
+   scratchDone=true;
+   ctx.clearRect(0,0,w,h);
+   canvas.style.display='none';
+   document.getElementById('scratchHint').textContent='';
+   showArmWords();
+   save();
+  }
+
+  function erase(e){
+   if(!scratching||done)return;
+   const p=pos(e);
+   ctx.beginPath();
+   ctx.arc(p.x,p.y,Math.max(24,w*.055),0,Math.PI*2);
+   ctx.fill();
+   points++;
+
+   if(points%15===0&&points>45){
+    const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+    let clear=0,total=0;
+    for(let i=3;i<data.length;i+=32){
+     total++;
+     if(data[i]<25)clear++;
+    }
+    if(total&&clear/total>.42)finish();
+   }
+  }
+
+  canvas.addEventListener('pointerdown',e=>{
+   scratching=true;
+   canvas.setPointerCapture(e.pointerId);
+   erase(e);
+  });
+  canvas.addEventListener('pointermove',erase);
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>{
+   canvas.addEventListener(ev,()=>scratching=false);
+  });
+ }
+
+ function showArmWords(){
+  document.getElementById('armeniaReveal').hidden=true;
+  document.getElementById('armeniaWords').hidden=false;
+ }
+
+ document.getElementById('showFinal').addEventListener('click',()=>{
+  document.getElementById('armeniaWords').hidden=true;
+  document.getElementById('finalScreen').classList.add('visible');
+  document.getElementById('finalScreen').scrollIntoView({behavior:'smooth',block:'center'});
+ });
+
+ document.getElementById('restart').addEventListener('click',()=>{
+  localStorage.removeItem(STORE);
+  location.reload();
+ });
+
+ setScene(current);
+ if(scratchDone&&current===8)showArmWords();
+})();
+</script>
+</body>
+</html>
