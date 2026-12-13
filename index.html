@@ -329,10 +329,87 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
   }
 }
 
-
-  .snow-play {
-    display: none !important;
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+@media (max-width: 680px) {
+  .snow-inner {
+    min-height: auto;
+    display: flex;
+    padding: 35px 0 20px;
   }
+
+  .snow-photos {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    margin: 25px auto 15px;
+  }
+
+  .snow-polaroid {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    padding: 7px 7px 25px;
+  }
+
+  .snow-polaroid img {
+    height: 135px;
+  }
+}
+
+/* УМЕНЬШЕНИЕ АНИМАЦИИ */
+@media (prefers-reduced-motion: reduce) {
+  .snow-polaroid {
+    transition: none;
+  }
+}
+
+
+@media(max-width:680px){
+ .topbar{padding-left:18px;padding-right:18px}.progress{left:18px;right:18px}
+ .scene{padding:94px 18px 92px}
+ .copy{font-size:16px;line-height:1.78}
+ .cards{grid-template-columns:1fr;gap:9px;margin:22px 0}
+ .reveal-card{min-height:0;padding:18px}
+ .reveal-card .num{margin-bottom:12px}
+ .reveal-card strong{font-size:26px}
+ .reveal-card .detail{font-size:14px}
+ .envelopes{grid-template-columns:1fr;gap:10px}
+ .mini-envelope{min-height:120px}
+ .mini-title{font-size:25px}
+ .photo.tall,.photo.wide,.photo.half,.photo.third{grid-column:span 6;height:auto;min-height:210px}
+ .photo img{height:100%;min-height:210px;object-fit:cover}
+ .photo.wide{grid-column:span 12}
+ .gallery{gap:9px}
+ .letter-card{min-height:230px;padding:28px 20px}
+ .voice{padding:18px}
+ .time{min-width:75px;font-size:9px}
+ .scratch-wrap{width:min(100%,520px)}
+ .mon-amour{letter-spacing:.15em}
+ .snow-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+ .snow-polaroid img{height:135px}
+ .snow-polaroid:nth-child(5n){margin-left:10px}
+ .snow-heading{font-size:clamp(36px,10vw,52px)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+ .snowflake{animation:none}
+ .snow-polaroid{transition:none}
+}
+.image-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+  padding: 15px;
+  color: #e1c99b;
+  background: #28191c;
+  border: 1px dashed rgba(200,164,107,.4);
+  font-size: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 </style>
 </head>
@@ -368,7 +445,7 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
 <div class="gallery-five">
   <div class="gallery-top">
     <figure class="photo">
-      <img src="assets/Фитнес.JPG" alt="Знакомство в фитнесе">
+      <img src="assets/Фитнес.jpg" alt="Знакомство в фитнесе">
       <figcaption>С чего началась наша история</figcaption>
     </figure>
     <div class="gallery-center-text">
@@ -381,7 +458,7 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
   </div>
   <div class="gallery-bottom">
     <figure class="photo">
-      <img src="assets/Лифт.JPG" alt="Наш момент в масках">
+      <img src="assets/Лифт.jpg" alt="Наш момент в масках">
       <figcaption>Моменты, которые остаются с нами</figcaption>
     </figure>
     <figure class="photo">
@@ -389,7 +466,7 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
       <figcaption>Близость и нежность</figcaption>
     </figure>
     <figure class="photo">
-      <img src="assets/1.JPG" alt="Вместе: чёрное и белое">
+      <img src="assets/1.jpg" alt="Вместе: чёрное и белое">
       <figcaption>Ты и я</figcaption>
     </figure>
   </div>
@@ -632,7 +709,7 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
     <p class="final-line">Если бы судьба дала мне возможность встретить свою любовь впервые ещё раз — я бы снова выбрал тебя.</p>
     <div class="mon-amour">MON AMOUR</div>
     <p class="signature">И снова. И каждый раз.</p>
-    <p class="signature" style="margin-top:24px">Это не попытка вернуть прошлое.</p> Это желание создать наше новое будущее.</p>
+    <p class="signature" style="margin-top:24px">Это не попытка вернуть прошлое. Это желание создать наше новое будущее.</p>
     <button class="start-over" id="restart" type="button">Начать сначала</button>
    </div>
   </div>
@@ -762,6 +839,19 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
 
 <script>
 (()=>{
+ document.querySelectorAll('img[src^="assets/"]').forEach(img=>{
+  img.addEventListener('error',()=>{
+   if(img.dataset.errorShown)return;
+   img.dataset.errorShown='1';
+
+   const placeholder=document.createElement('div');
+   placeholder.className='image-error';
+   placeholder.textContent='Не удалось загрузить файл: '+img.getAttribute('src');
+
+   img.insertAdjacentElement('afterend',placeholder);
+  });
+ });
+
  const scenes=[...document.querySelectorAll('.scene')];
  const labels=['Письмо','Наша история','Новый взгляд','Общее будущее','Осознанный выбор','Моё предложение','Взгляд','Снег','Наш момент'];
  const progress=document.getElementById('progressFill'),step=document.getElementById('step'),chapter=document.getElementById('chapter');
@@ -840,6 +930,8 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
   snowPlay.hidden=false;
   snowStatus.textContent='Музыка сопровождает нашу историю';
 
+  // Запуск вызывается при переходе по кнопке, поэтому браузер
+  // обычно разрешает автоматическое воспроизведение.
   const promise=snowAudio.play();
   if(promise&&typeof promise.then==='function'){
    promise.then(()=>{
@@ -892,7 +984,74 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
   snowPlay.hidden=true;
  });
 
- 
+ function setScene(n){
+  const previous=current;
+  if(previous===7&&n!==7)stopSnow();
+
+  current=n;
+  scenes.forEach((scene,index)=>scene.classList.toggle('active',index===n));
+  scenes[n].scrollTop=0;
+  updateNav();
+  save();
+
+  if(n===7)startSnow();
+  if(n===8)initScratch();
+ }
+
+ prev.addEventListener('click',()=>{
+  if(current>0)setScene(current-1);
+ });
+
+ next.addEventListener('click',()=>{
+  if(current<8&&canAdvance())setScene(current+1);
+ });
+
+ function openLetter(){
+  if(letterOpened){setScene(1);return;}
+  letterOpened=true;
+  document.getElementById('letterCard').classList.add('open');
+  save();
+  setTimeout(()=>setScene(1),2600);
+ }
+
+ const letterTap=document.getElementById('letterTap');
+ letterTap.addEventListener('click',openLetter);
+ letterTap.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}
+ });
+ if(letterOpened)document.getElementById('letterCard').classList.add('open');
+
+ function wireCards(id,set,statusId){
+  const cards=[...document.querySelectorAll('#'+id+' .reveal-card')];
+  cards.forEach((card,i)=>{
+   if(set.has(i))card.classList.add('open');
+   card.addEventListener('click',()=>{
+    card.classList.add('open');
+    set.add(i);
+    document.getElementById(statusId).textContent=set.size===3?'Все три карточки открыты. Можно продолжить.':'Открыто '+set.size+' из 3';
+    save();
+    updateNav();
+   });
+  });
+  document.getElementById(statusId).textContent=set.size===3?'Все три карточки открыты. Можно продолжить.':'Открой все три карточки';
+ }
+
+ wireCards('cards3',opened3,'status3');
+
+ const envelopes=[...document.querySelectorAll('#envelopes4 .mini-envelope')];
+ envelopes.forEach((el,i)=>{
+  if(opened4.has(i)){el.classList.add('open');el.setAttribute('aria-expanded','true')}
+  el.addEventListener('click',()=>{
+   el.classList.add('open');
+   el.setAttribute('aria-expanded','true');
+   opened4.add(i);
+   document.getElementById('status4').textContent=opened4.size===3?'Все три письма открыты. Можно продолжить.':'Открыто '+opened4.size+' из 3';
+   save();
+   updateNav();
+  });
+ });
+ document.getElementById('status4').textContent=opened4.size===3?'Все три письма открыты. Можно продолжить.':'Открой все три письма';
+
  // ГОЛОСОВОЕ СООБЩЕНИЕ НА СЛАЙДЕ 05
  const audio=document.getElementById('voiceAudio'),play=document.getElementById('playVoice');
  const fill=document.getElementById('audioFill'),time=document.getElementById('audioTime'),track=document.getElementById('audioTrack');
@@ -1023,74 +1182,6 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
   localStorage.removeItem(STORE);
   location.reload();
  });
-
- function setScene(n){
-  const previous=current;
-  if(previous===7&&n!==7)stopSnow();
-
-  current=n;
-  scenes.forEach((scene,index)=>scene.classList.toggle('active',index===n));
-  scenes[n].scrollTop=0;
-  updateNav();
-  save();
-
-  if(n===7)startSnow();
-  if(n===8)initScratch();
- }
-
- prev.addEventListener('click',()=>{
-  if(current>0)setScene(current-1);
- });
-
- next.addEventListener('click',()=>{
-  if(current<8&&canAdvance())setScene(current+1);
- });
-
- function openLetter(){
-  if(letterOpened){setScene(1);return;}
-  letterOpened=true;
-  document.getElementById('letterCard').classList.add('open');
-  save();
-  setTimeout(()=>setScene(1),2600);
- }
-
- const letterTap=document.getElementById('letterTap');
- letterTap.addEventListener('click',openLetter);
- letterTap.addEventListener('keydown',e=>{
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}
- });
- if(letterOpened)document.getElementById('letterCard').classList.add('open');
-
- function wireCards(id,set,statusId){
-  const cards=[...document.querySelectorAll('#'+id+' .reveal-card')];
-  cards.forEach((card,i)=>{
-   if(set.has(i))card.classList.add('open');
-   card.addEventListener('click',()=>{
-    card.classList.add('open');
-    set.add(i);
-    document.getElementById(statusId).textContent=set.size===3?'Все три карточки открыты. Можно продолжить.':'Открыто '+set.size+' из 3';
-    save();
-    updateNav();
-   });
-  });
-  document.getElementById(statusId).textContent=set.size===3?'Все три карточки открыты. Можно продолжить.':'Открой все три карточки';
- }
-
- wireCards('cards3',opened3,'status3');
-
- const envelopes=[...document.querySelectorAll('#envelopes4 .mini-envelope')];
- envelopes.forEach((el,i)=>{
-  if(opened4.has(i)){el.classList.add('open');el.setAttribute('aria-expanded','true')}
-  el.addEventListener('click',()=>{
-   el.classList.add('open');
-   el.setAttribute('aria-expanded','true');
-   opened4.add(i);
-   document.getElementById('status4').textContent=opened4.size===3?'Все три письма открыты. Можно продолжить.':'Открыто '+opened4.size+' из 3';
-   save();
-   updateNav();
-  });
- });
- document.getElementById('status4').textContent=opened4.size===3?'Все три письма открыты. Можно продолжить.':'Открой все три письма';
 
  setScene(current);
  if(scratchDone&&current===8)showArmWords();
