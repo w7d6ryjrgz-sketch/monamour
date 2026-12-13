@@ -398,19 +398,6 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
  .snowflake{animation:none}
  .snow-polaroid{transition:none}
 }
-.image-error {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100px;
-  padding: 15px;
-  color: #e1c99b;
-  background: #28191c;
-  border: 1px dashed rgba(200,164,107,.4);
-  font-size: 12px;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
 </style>
 </head>
 <body>
@@ -445,7 +432,7 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
 <div class="gallery-five">
   <div class="gallery-top">
     <figure class="photo">
-      <img src="assets/Фитнес.jpg" alt="Знакомство в фитнесе">
+      <img src="assets/Фитнес.JPG" alt="Знакомство в фитнесе">
       <figcaption>С чего началась наша история</figcaption>
     </figure>
     <div class="gallery-center-text">
@@ -458,7 +445,7 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
   </div>
   <div class="gallery-bottom">
     <figure class="photo">
-      <img src="assets/Лифт.jpg" alt="Наш момент в масках">
+      <img src="assets/Лифт.JPG" alt="Наш момент в масках">
       <figcaption>Моменты, которые остаются с нами</figcaption>
     </figure>
     <figure class="photo">
@@ -466,7 +453,7 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
       <figcaption>Близость и нежность</figcaption>
     </figure>
     <figure class="photo">
-      <img src="assets/1.jpg" alt="Вместе: чёрное и белое">
+      <img src="assets/1.JPG" alt="Вместе: чёрное и белое">
       <figcaption>Ты и я</figcaption>
     </figure>
   </div>
@@ -709,7 +696,7 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
     <p class="final-line">Если бы судьба дала мне возможность встретить свою любовь впервые ещё раз — я бы снова выбрал тебя.</p>
     <div class="mon-amour">MON AMOUR</div>
     <p class="signature">И снова. И каждый раз.</p>
-    <p class="signature" style="margin-top:24px">Это не попытка вернуть прошлое. Это желание создать наше новое будущее.</p>
+    <p class="signature" style="margin-top:24px">Это не попытка вернуть прошлое.</p> Это желание создать наше новое будущее.</p>
     <button class="start-over" id="restart" type="button">Начать сначала</button>
    </div>
   </div>
@@ -839,19 +826,6 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
 
 <script>
 (()=>{
- document.querySelectorAll('img[src^="assets/"]').forEach(img=>{
-  img.addEventListener('error',()=>{
-   if(img.dataset.errorShown)return;
-   img.dataset.errorShown='1';
-
-   const placeholder=document.createElement('div');
-   placeholder.className='image-error';
-   placeholder.textContent='Не удалось загрузить файл: '+img.getAttribute('src');
-
-   img.insertAdjacentElement('afterend',placeholder);
-  });
- });
-
  const scenes=[...document.querySelectorAll('.scene')];
  const labels=['Письмо','Наша история','Новый взгляд','Общее будущее','Осознанный выбор','Моё предложение','Взгляд','Снег','Наш момент'];
  const progress=document.getElementById('progressFill'),step=document.getElementById('step'),chapter=document.getElementById('chapter');
