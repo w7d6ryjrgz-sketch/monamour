@@ -398,13 +398,13 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
  .snowflake{animation:none}
  .snow-polaroid{transition:none}
 }
-
-/* МОБИЛЬНАЯ ВЕРСИЯ СНЕЖНОГО СЛАЙДА */
+/* СНЕЖНЫЙ СЛАЙД — МОБИЛЬНАЯ ВЕРСИЯ */
 @media (max-width: 600px) {
   .snow-scene {
-    overflow-y: auto !important;
     overflow-x: hidden !important;
+    overflow-y: auto !important;
     align-items: flex-start !important;
+    -webkit-overflow-scrolling: touch;
   }
 
   .snow-inner {
@@ -419,30 +419,57 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
   .snow-photos {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 16px !important;
+    gap: 14px !important;
     width: 100% !important;
     height: auto !important;
     max-height: none !important;
     overflow: visible !important;
     margin: 24px auto !important;
+    position: relative !important;
   }
 
   .snow-polaroid {
     position: relative !important;
+    inset: auto !important;
     width: 100% !important;
     height: auto !important;
     aspect-ratio: 3 / 4;
-    transform: rotate(0deg) !important;
     margin: 0 !important;
+    transform: none !important;
+    opacity: 0;
+    animation: snowPhotoAppear 0.8s ease forwards;
   }
 
+  .snow-polaroid:nth-child(1) { animation-delay: 0s; }
+  .snow-polaroid:nth-child(2) { animation-delay: 8s; }
+  .snow-polaroid:nth-child(3) { animation-delay: 16s; }
+  .snow-polaroid:nth-child(4) { animation-delay: 24s; }
+  .snow-polaroid:nth-child(5) { animation-delay: 32s; }
+  .snow-polaroid:nth-child(6) { animation-delay: 40s; }
+  .snow-polaroid:nth-child(7) { animation-delay: 48s; }
+  .snow-polaroid:nth-child(8) { animation-delay: 56s; }
+  .snow-polaroid:nth-child(9) { animation-delay: 64s; }
+  .snow-polaroid:nth-child(10) { animation-delay: 72s; }
+
   .snow-polaroid img {
+    display: block;
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
   }
+
+  @keyframes snowPhotoAppear {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 }
 
+/* На компьютере кнопку не показываем */
+@media (min-width: 601px) {
+  .snow-play {
+    display: none !important;
+  }
+}
 </style>
 </head>
 <body>
