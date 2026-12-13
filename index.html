@@ -329,142 +329,80 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
   }
 }
 
-/* МОБИЛЬНАЯ ВЕРСИЯ */
-@media (max-width: 680px) {
-  .snow-inner {
-    min-height: auto;
-    display: flex;
-    padding: 35px 0 20px;
-  }
-
-  .snow-photos {
-    position: relative;
-    inset: auto;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    width: 100%;
-    margin: 25px auto 15px;
-  }
-
-  .snow-polaroid {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    padding: 7px 7px 25px;
-  }
-
-  .snow-polaroid img {
-    height: 135px;
-  }
-}
-
-/* УМЕНЬШЕНИЕ АНИМАЦИИ */
-@media (prefers-reduced-motion: reduce) {
-  .snow-polaroid {
-    transition: none;
-  }
-}
-
-
-@media(max-width:680px){
- .topbar{padding-left:18px;padding-right:18px}.progress{left:18px;right:18px}
- .scene{padding:94px 18px 92px}
- .copy{font-size:16px;line-height:1.78}
- .cards{grid-template-columns:1fr;gap:9px;margin:22px 0}
- .reveal-card{min-height:0;padding:18px}
- .reveal-card .num{margin-bottom:12px}
- .reveal-card strong{font-size:26px}
- .reveal-card .detail{font-size:14px}
- .envelopes{grid-template-columns:1fr;gap:10px}
- .mini-envelope{min-height:120px}
- .mini-title{font-size:25px}
- .photo.tall,.photo.wide,.photo.half,.photo.third{grid-column:span 6;height:auto;min-height:210px}
- .photo img{height:100%;min-height:210px;object-fit:cover}
- .photo.wide{grid-column:span 12}
- .gallery{gap:9px}
- .letter-card{min-height:230px;padding:28px 20px}
- .voice{padding:18px}
- .time{min-width:75px;font-size:9px}
- .scratch-wrap{width:min(100%,520px)}
- .mon-amour{letter-spacing:.15em}
- .snow-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
- .snow-polaroid img{height:135px}
- .snow-polaroid:nth-child(5n){margin-left:10px}
- .snow-heading{font-size:clamp(36px,10vw,52px)}
-}
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
- .snowflake{animation:none}
- .snow-polaroid{transition:none}
-}
-/* СНЕЖНЫЙ СЛАЙД — МОБИЛЬНАЯ ВЕРСИЯ */
+/* МОБИЛЬНЫЙ СНЕЖНЫЙ СЛАЙД: ОДНО ФОТО ПО ЦЕНТРУ */
 @media (max-width: 600px) {
   .snow-scene {
-    overflow-x: hidden !important;
     overflow-y: auto !important;
-    align-items: flex-start !important;
-    -webkit-overflow-scrolling: touch;
+    overflow-x: hidden !important;
   }
 
   .snow-inner {
     height: auto !important;
-    min-height: 100%;
+    min-height: 100% !important;
     max-height: none !important;
-    overflow: visible !important;
-    padding: 35px 16px 45px !important;
-    justify-content: flex-start !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 28px 18px 35px !important;
+  }
+
+  .snow-heading,
+  .snow-copy,
+  .snow-signature,
+  .snow-inner .eyebrow {
+    text-align: center !important;
+    width: 100%;
   }
 
   .snow-photos {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 14px !important;
-    width: 100% !important;
-    height: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
-    margin: 24px auto !important;
+    display: block !important;
     position: relative !important;
+    width: min(78vw, 340px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 22px auto !important;
+    overflow: visible !important;
   }
 
   .snow-polaroid {
+    display: none !important;
     position: relative !important;
     inset: auto !important;
     width: 100% !important;
     height: auto !important;
     aspect-ratio: 3 / 4;
-    margin: 0 !important;
+    margin: 0 auto !important;
     transform: none !important;
-    opacity: 0;
-    animation: snowPhotoAppear 0.8s ease forwards;
   }
 
-  .snow-polaroid:nth-child(1) { animation-delay: 0s; }
-  .snow-polaroid:nth-child(2) { animation-delay: 8s; }
-  .snow-polaroid:nth-child(3) { animation-delay: 16s; }
-  .snow-polaroid:nth-child(4) { animation-delay: 24s; }
-  .snow-polaroid:nth-child(5) { animation-delay: 32s; }
-  .snow-polaroid:nth-child(6) { animation-delay: 40s; }
-  .snow-polaroid:nth-child(7) { animation-delay: 48s; }
-  .snow-polaroid:nth-child(8) { animation-delay: 56s; }
-  .snow-polaroid:nth-child(9) { animation-delay: 64s; }
-  .snow-polaroid:nth-child(10) { animation-delay: 72s; }
+  .snow-polaroid.visible {
+    display: block !important;
+    animation: snowMobilePhoto 1s ease both;
+  }
 
   .snow-polaroid img {
-    display: block;
+    display: block !important;
     width: 100% !important;
     height: 100% !important;
-    object-fit: cover !important;
+    object-fit: contain !important;
   }
 
-  @keyframes snowPhotoAppear {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: translateY(0); }
+  @keyframes snowMobilePhoto {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 
-/* На компьютере кнопку не показываем */
+/* Кнопка не нужна на компьютере */
 @media (min-width: 601px) {
   .snow-play {
     display: none !important;
@@ -937,17 +875,40 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
  const snowPhotos=[...document.querySelectorAll('.snow-polaroid')];
  const snowLayer=document.getElementById('snowLayer');
  let snowStarted=false;
+ let snowPhotoIndex=-1;
+
+ const isMobileSnow=()=>window.matchMedia('(max-width: 600px)').matches;
 
  function resetSnowPhotos(){
   snowPhotos.forEach(photo=>photo.classList.remove('visible'));
+  snowPhotoIndex=-1;
+ }
+
+ function showSnowPhoto(index){
+  if(index===snowPhotoIndex)return;
+  snowPhotos.forEach((photo,i)=>{
+   photo.classList.toggle('visible',i===index);
+  });
+  snowPhotoIndex=index;
  }
 
  function revealSnowPhotos(){
+  if(!snowPhotos.length)return;
+
+  const duration=snowAudio.duration;
   const elapsed=snowAudio.currentTime||0;
-  const count=Math.min(10,Math.floor(elapsed/2.8)+1);
-  snowPhotos.forEach((photo,index)=>{
-   photo.classList.toggle('visible',index<count);
-  });
+
+  if(isMobileSnow()){
+   const progress=duration>0?Math.min(0.999999,elapsed/duration):0;
+   const index=Math.min(snowPhotos.length-1,Math.floor(progress*snowPhotos.length));
+   showSnowPhoto(index);
+  }else{
+   const interval=duration>0?duration/snowPhotos.length:2.8;
+   const count=Math.min(snowPhotos.length,Math.floor(elapsed/interval)+1);
+   snowPhotos.forEach((photo,index)=>{
+    photo.classList.toggle('visible',index<count);
+   });
+  }
  }
 
  function createSnowflakes(){
@@ -972,12 +933,10 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
   snowAudio.pause();
   try{snowAudio.currentTime=0}catch(e){}
   snowStarted=true;
-  snowPhotos[0]?.classList.add('visible');
+  showSnowPhoto(0);
   snowPlay.hidden=false;
   snowStatus.textContent='Музыка сопровождает нашу историю';
 
-  // Запуск вызывается при переходе по кнопке, поэтому браузер
-  // обычно разрешает автоматическое воспроизведение.
   const promise=snowAudio.play();
   if(promise&&typeof promise.then==='function'){
    promise.then(()=>{
@@ -985,7 +944,7 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
     snowStatus.textContent='Наши моменты — один за другим';
    }).catch(()=>{
     snowPlay.hidden=false;
-    snowStatus.textContent='Нажми, чтобы включить песню и увидеть наши моменты.';
+    snowStatus.textContent='Нажми, чтобы включить песню';
    });
   }
  }
@@ -1000,104 +959,33 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
  }
 
  snowPlay.addEventListener('click',()=>{
-  if(snowAudio.ended||snowAudio.currentTime>=28){
+  if(snowAudio.ended){
    try{snowAudio.currentTime=0}catch(e){}
    resetSnowPhotos();
-   snowPhotos[0]?.classList.add('visible');
+   showSnowPhoto(0);
   }
+
   snowAudio.play().then(()=>{
    snowPlay.hidden=true;
    snowStatus.textContent='Наши моменты — один за другим';
   }).catch(()=>{
    snowPlay.hidden=false;
-   snowStatus.textContent='Не удалось запустить аудио. Проверь файл песни.mp3 в папке assets.';
+   snowStatus.textContent='Не удалось запустить музыку';
   });
  });
 
- snowAudio.addEventListener('timeupdate',()=>{
-  revealSnowPhotos();
-  if(snowAudio.currentTime>=28){
-   snowAudio.pause();
-   snowPhotos.forEach(photo=>photo.classList.add('visible'));
-   snowStatus.textContent='Наши моменты. Наша история.';
-   snowPlay.hidden=true;
-  }
- });
+ snowAudio.addEventListener('timeupdate',revealSnowPhotos);
+ snowAudio.addEventListener('loadedmetadata',revealSnowPhotos);
 
  snowAudio.addEventListener('ended',()=>{
-  snowPhotos.forEach(photo=>photo.classList.add('visible'));
+  if(isMobileSnow()){
+   showSnowPhoto(snowPhotos.length-1);
+  }else{
+   snowPhotos.forEach(photo=>photo.classList.add('visible'));
+  }
   snowStatus.textContent='Наши моменты. Наша история.';
   snowPlay.hidden=true;
  });
-
- function setScene(n){
-  const previous=current;
-  if(previous===7&&n!==7)stopSnow();
-
-  current=n;
-  scenes.forEach((scene,index)=>scene.classList.toggle('active',index===n));
-  scenes[n].scrollTop=0;
-  updateNav();
-  save();
-
-  if(n===7)startSnow();
-  if(n===8)initScratch();
- }
-
- prev.addEventListener('click',()=>{
-  if(current>0)setScene(current-1);
- });
-
- next.addEventListener('click',()=>{
-  if(current<8&&canAdvance())setScene(current+1);
- });
-
- function openLetter(){
-  if(letterOpened){setScene(1);return;}
-  letterOpened=true;
-  document.getElementById('letterCard').classList.add('open');
-  save();
-  setTimeout(()=>setScene(1),2600);
- }
-
- const letterTap=document.getElementById('letterTap');
- letterTap.addEventListener('click',openLetter);
- letterTap.addEventListener('keydown',e=>{
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}
- });
- if(letterOpened)document.getElementById('letterCard').classList.add('open');
-
- function wireCards(id,set,statusId){
-  const cards=[...document.querySelectorAll('#'+id+' .reveal-card')];
-  cards.forEach((card,i)=>{
-   if(set.has(i))card.classList.add('open');
-   card.addEventListener('click',()=>{
-    card.classList.add('open');
-    set.add(i);
-    document.getElementById(statusId).textContent=set.size===3?'Все три карточки открыты. Можно продолжить.':'Открыто '+set.size+' из 3';
-    save();
-    updateNav();
-   });
-  });
-  document.getElementById(statusId).textContent=set.size===3?'Все три карточки открыты. Можно продолжить.':'Открой все три карточки';
- }
-
- wireCards('cards3',opened3,'status3');
-
- const envelopes=[...document.querySelectorAll('#envelopes4 .mini-envelope')];
- envelopes.forEach((el,i)=>{
-  if(opened4.has(i)){el.classList.add('open');el.setAttribute('aria-expanded','true')}
-  el.addEventListener('click',()=>{
-   el.classList.add('open');
-   el.setAttribute('aria-expanded','true');
-   opened4.add(i);
-   document.getElementById('status4').textContent=opened4.size===3?'Все три письма открыты. Можно продолжить.':'Открыто '+opened4.size+' из 3';
-   save();
-   updateNav();
-  });
- });
- document.getElementById('status4').textContent=opened4.size===3?'Все три письма открыты. Можно продолжить.':'Открой все три письма';
-
  // ГОЛОСОВОЕ СООБЩЕНИЕ НА СЛАЙДЕ 05
  const audio=document.getElementById('voiceAudio'),play=document.getElementById('playVoice');
  const fill=document.getElementById('audioFill'),time=document.getElementById('audioTime'),track=document.getElementById('audioTrack');
