@@ -398,6 +398,51 @@ h1 i,h2 i{font-weight:300;color:var(--gold2)}
  .snowflake{animation:none}
  .snow-polaroid{transition:none}
 }
+
+/* МОБИЛЬНАЯ ВЕРСИЯ СНЕЖНОГО СЛАЙДА */
+@media (max-width: 600px) {
+  .snow-scene {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    align-items: flex-start !important;
+  }
+
+  .snow-inner {
+    height: auto !important;
+    min-height: 100%;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 35px 16px 45px !important;
+    justify-content: flex-start !important;
+  }
+
+  .snow-photos {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 24px auto !important;
+  }
+
+  .snow-polaroid {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 3 / 4;
+    transform: rotate(0deg) !important;
+    margin: 0 !important;
+  }
+
+  .snow-polaroid img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+}
+
 </style>
 </head>
 <body>
